@@ -104,6 +104,13 @@
             <version>4.12.0</version>
         </dependency>
 
+        <!-- 钉钉 Stream 模式事件/回调长连接 -->
+        <dependency>
+            <groupId>com.dingtalk.open</groupId>
+            <artifactId>app-stream-client</artifactId>
+            <version>1.3.6</version>
+        </dependency>
+
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>

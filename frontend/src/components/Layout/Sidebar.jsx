@@ -4,6 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import * as Icons from '@ant-design/icons'
 import { filterVisibleMenus, menuTitle } from '@/utils/menu'
+import { ERP_CORE_MENUS, ERP_ENSURE_MENUS, ensureAndOrderErpMenus } from '@/config/erpMenus'
 import styles from './Sidebar.module.css'
 
 const { Sider } = Layout
@@ -51,6 +52,7 @@ const SUB_DASHBOARD_ITEM = {
 
 const FALLBACK_MENUS = [
   DASHBOARD_ITEM,
+  ...ERP_CORE_MENUS,
   {
     id: 26,
     path: '/business',
@@ -88,6 +90,7 @@ const FALLBACK_MENUS = [
       { id: 77, path: '/kingdee/bank-voucher', name: '银行流水凭证', icon: 'BankOutlined' },
     ],
   },
+  ...ERP_ENSURE_MENUS,
   {
     id: 90,
     path: '/sub-dashboard',
@@ -113,6 +116,8 @@ const FALLBACK_MENUS = [
           { id: 22, path: '/system/role', name: '角色管理', icon: 'TeamOutlined' },
           { id: 23, path: '/system/menu', name: '菜单管理', icon: 'MenuOutlined' },
           { id: 24, path: '/system/dept', name: '部门管理', icon: 'ApartmentOutlined' },
+          { id: 45, path: '/system/dict', name: '字典管理', icon: 'BookOutlined' },
+          { id: 81, path: '/system/dingtalk', name: '钉钉通讯录', icon: 'CloudSyncOutlined' },
         ],
       },
       {
@@ -151,6 +156,7 @@ export default function Sidebar() {
     })
     // 系统配置的 path 也是 /settings，可能单独匹配
     stripped = stripped.filter((m) => !(m.path === '/settings' && m.name !== '设置'))
+    stripped = ensureAndOrderErpMenus(stripped)
     const withHome = stripped.some((m) => m.path === '/dashboard')
       ? stripped
       : [DASHBOARD_ITEM, ...stripped]
@@ -204,6 +210,8 @@ export default function Sidebar() {
                   { id: 22, path: '/system/role', name: '角色管理', icon: 'TeamOutlined' },
                   { id: 23, path: '/system/menu', name: '菜单管理', icon: 'MenuOutlined' },
                   { id: 24, path: '/system/dept', name: '部门管理', icon: 'ApartmentOutlined' },
+                  { id: 45, path: '/system/dict', name: '字典管理', icon: 'BookOutlined' },
+                  { id: 81, path: '/system/dingtalk', name: '钉钉通讯录', icon: 'CloudSyncOutlined' },
                 ],
               },
               {
@@ -239,7 +247,7 @@ export default function Sidebar() {
       theme="dark"
     >
       <div className={styles.logo}>
-        <span className={styles.logoMark}>汾</span>
+        <img src={`${import.meta.env.BASE_URL}logo.png`} alt="logo" className={styles.logoMark} />
         {!collapsed && <span className={styles.logoText}>{title}</span>}
       </div>
       <Menu

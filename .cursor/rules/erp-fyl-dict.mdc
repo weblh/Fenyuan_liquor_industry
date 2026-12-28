@@ -1,0 +1,12 @@
+﻿---
+description: ERP FYL 基础字典自动引用
+alwaysApply: true
+---
+
+# ERP FYL 字典
+
+涉及 ERP 基础资料、字典、采购/销售下拉、FYL旧数据、结算方式、存货售价时：
+
+1. 遵循项目 skill `erp-fyl-dict`（`.cursor/skills/erp-fyl-dict/SKILL.md`）
+2. 先读 `docs/guanjiapo/fyl-dict-catalog.json` 再改代码或答数据问题
+3. 禁止反写管家婆；种子 `source_mark=[GJP:FYL-OLD]`

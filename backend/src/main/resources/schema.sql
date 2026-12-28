@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS sys_user (
     dept_id      BIGINT,
     status       TINYINT DEFAULT 1,
     is_admin     TINYINT DEFAULT 0,
+    ding_user_id VARCHAR(64),
     login_ip     VARCHAR(50),
     login_date   TIMESTAMP,
     create_by    BIGINT,
@@ -404,4 +405,25 @@ CREATE TABLE IF NOT EXISTS kingdee_bank_voucher_detail (
     deleted INT DEFAULT 0,
     create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 钉钉通讯录缓存与登录授权
+CREATE TABLE IF NOT EXISTS dingtalk_contact (
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
+    ding_user_id    VARCHAR(64) NOT NULL,
+    union_id        VARCHAR(64),
+    name            VARCHAR(100),
+    mobile          VARCHAR(32),
+    avatar          VARCHAR(512),
+    title           VARCHAR(100),
+    dept_id         BIGINT,
+    dept_name       VARCHAR(200),
+    login_allowed   TINYINT DEFAULT 0,
+    is_admin        TINYINT DEFAULT 0,
+    active          TINYINT DEFAULT 1,
+    last_sync_time  TIMESTAMP,
+    create_time     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time     TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    remark          VARCHAR(255),
+    CONSTRAINT uk_dingtalk_user UNIQUE (ding_user_id)
 );

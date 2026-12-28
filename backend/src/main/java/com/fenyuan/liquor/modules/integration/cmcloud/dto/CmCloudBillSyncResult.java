@@ -16,4 +16,7 @@ public class CmCloudBillSyncResult {
     private int productStructure;
     private int offsiteSale;
     private int customerMaintainUpdated;
+    /** ERP 统一单据（采购/销售/库存/往来）写入条数 */
+    private Integer erpBills;
+    private String erpSyncMessage;
 }

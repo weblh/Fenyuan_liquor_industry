@@ -41,4 +41,16 @@ public class CmCloudProperties {
 
     /** local=本地 API 插件；cloud=签名云 API */
     private String apiMode = "local";
+
+    /** 逆向账套名称（不含口令） */
+    private String accountSetName = "广东汾源酒业有限公司";
+
+    /** 云登录公司主体 */
+    private String cloudOrgName = "临汾市航韵酒业有限公司";
+
+    /** 默认操作员编号 */
+    private String operatorCode = "00002";
+
+    /** 是否允许反写管家婆（确认项：禁止） */
+    private boolean writeBackEnabled = false;
 }

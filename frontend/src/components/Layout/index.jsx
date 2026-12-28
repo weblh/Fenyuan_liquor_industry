@@ -9,6 +9,7 @@ import BreadcrumbNav from './BreadcrumbNav'
 import Footer from './Footer'
 import { addView } from '@/store/modules/tagsView'
 import { findMenuPath, menuTitle } from '@/utils/menu'
+import { ERP_ROUTE_TITLES } from '@/config/erpMenus'
 import styles from './index.module.css'
 
 const { Content } = Layout
@@ -19,6 +20,8 @@ const ROUTE_TITLES = {
   '/system/role': '角色管理',
   '/system/menu': '菜单管理',
   '/system/dept': '部门管理',
+  '/system/dict': '字典管理',
+  '/system/dingtalk': '钉钉通讯录',
   '/system/config': '参数配置',
   '/settings/config': '参数配置',
   '/log/oper': '操作日志',
@@ -37,6 +40,7 @@ const ROUTE_TITLES = {
   '/kingdee/account-set': '账套',
   '/kingdee/bank-voucher': '银行流水凭证',
   '/settings': '设置',
+  ...ERP_ROUTE_TITLES,
 }
 
 export default function MainLayout() {

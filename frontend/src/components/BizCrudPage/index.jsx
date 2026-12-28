@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Table, Form, Input, Button, Space, Modal, message, Popconfirm, InputNumber, Select } from 'antd'
 import { PlusOutlined, SearchOutlined, ReloadOutlined } from '@ant-design/icons'
 import Permission from '@/components/Permission'
@@ -47,15 +47,20 @@ export default function BizCrudPage({
     }
   }
 
+  const fetchListRef = useRef(fetchList)
+  fetchListRef.current = fetchList
+
   useEffect(() => {
     fetchList()
   }, [])
 
   useEffect(() => {
     if (typeof onReady === 'function') {
-      onReady({ reload: () => fetchList() })
+      onReady({ reload: () => fetchListRef.current?.() })
     }
-  }, [onReady])
+    // 仅挂载时把 reload 交给外层（同步按钮等）
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const openModal = (record) => {
     setEditing(record || null)

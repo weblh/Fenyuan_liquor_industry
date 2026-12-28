@@ -15,6 +15,7 @@ public class UserInfoVO {
     private String avatar;
     private Long deptId;
     private Integer isAdmin;
+    private String dingtalkUserId;
     private Set<String> roles;
     private Set<String> permissions;
 }

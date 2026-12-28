@@ -408,8 +408,8 @@ INSERT INTO sys_role_menu (role_id, menu_id)
 SELECT 1, id FROM sys_menu WHERE del_flag = 0;
 
 INSERT INTO sys_config (id, name, config_key, config_value, type, group_name, status, is_system, del_flag) VALUES
-(1, '系统名称', 'system.name', '汾源酒业经营体管理系统', 'string', 'system', 1, 1, 0),
-(2, '系统Logo', 'system.logo', '/logo.png', 'string', 'system', 1, 1, 0),
+(1, '系统名称', 'system.name', '华翔共成汾源酒业经营体FYL', 'string', 'system', 1, 1, 0),
+(2, '系统Logo', 'system.logo', '/fyl/logo.png', 'string', 'system', 1, 1, 0),
 (3, '系统版本', 'system.version', 'v1.0.0', 'string', 'system', 1, 1, 0);
 
 INSERT INTO biz_online_sale (id, sale_amount, ship_amount, payment_amount, period_name, del_flag) VALUES

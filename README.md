@@ -27,18 +27,37 @@ npm install
 npm run dev
 ```
 
-- 访问：`http://localhost:5173/Fenyuan_liquor_industry/`（Vite `base=/Fenyuan_liquor_industry/`）
-- `/Fenyuan_liquor_industry/api` 已代理到后端 `6001`
+- 访问：`http://localhost:5173/fyl/`（Vite `base=/fyl/`）
+- `/fyl/api` 已代理到后端 `6001`
 
-### 线上部署（nginx apps）
+### 腾讯云部署（gdcsr.cc /fyl）
+
+完整步骤见 [`docs/deploy-fyl.md`](docs/deploy-fyl.md)，发版勾选见 [`deploy/release-checklist.md`](deploy/release-checklist.md)。
+
+1. 前端 `npm run build`，把 **`frontend/dist` 内文件**上传到 `/www/wwwroot/fyl/frontend/`（不要多套一层 `dist`）
+2. 后端 `admin.jar` 用宝塔 Java 项目启动，端口 `6001`，加 `--spring.profiles.active=prod`
+3. 在宝塔站点 `gdcsr.cc` 的 Nginx 配置中并入 `deploy/nginx-gdcsr-fyl.conf`，然后重载 Nginx
+
+- 登录页：https://gdcsr.cc/fyl/login
+- API：`/fyl/api/*` → `127.0.0.1:6001/api/*`
+
+### 管家婆逆向（ERP）
+
+规则与门禁：`docs/guanjiapo-reverse-rules.md`、`docs/guanjiapo/CONFIRMATION.md`  
+路线图：`docs/guanjiapo/roadmap.md`  
+一键发版构建（SQL + jar + 前端 dist）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\deploy\build-release.ps1
+```
+
+工程状态：`docs/guanjiapo/engineering-status.md` · 勾选清单：`deploy/release-checklist.md`
+
+### 本机 nginx apps 打包（可选）
 
 ```powershell
 .\deploy\pack.ps1
 ```
-
-- 登录页：https://www.zszy.cc/Fenyuan_liquor_industry/login
-- API：`/Fenyuan_liquor_industry/api/*` → `127.0.0.1:6001/api/*`
-- 发布目录：`D:\E\nginx-1.26.3\nginx-1.26.3\apps\Fenyuan_liquor_industry`
 
 ### 目录结构
 
@@ -46,7 +65,8 @@ npm run dev
 Fenyuan_liquor_industry/
 ├── backend/          # Java Spring Boot 后端
 ├── frontend/         # React 管理端
-├── deploy/           # 打包发布到 nginx apps
+├── deploy/           # 打包发布 / nginx / 发版清单
+├── docs/             # 部署与管家婆逆向文档
 ├── tools/            # 本地 Maven（已 gitignore）
 └── README.md
 ```

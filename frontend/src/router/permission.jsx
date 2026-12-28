@@ -5,9 +5,11 @@ import { Spin } from 'antd'
 import { fetchUserInfo, clearUser } from '@/store/modules/user'
 import { setMenus, setPermissions } from '@/store/modules/permission'
 import { getToken } from '@/utils/storage'
+import { h5LoginPath, isH5Path } from '@/h5/utils/path'
 
 /**
  * 路由守卫：无 token 跳登录；有 token 拉取用户信息与菜单
+ * H5 路径跳 /h5/login，PC 仍跳 /login
  */
 export default function AuthGuard({ children }) {
   const dispatch = useDispatch()
@@ -18,6 +20,9 @@ export default function AuthGuard({ children }) {
   const menus = useSelector((s) => s.user.menus)
   const permissions = useSelector((s) => s.user.permissions)
   const [ready, setReady] = useState(!!userInfo)
+  const loginPath = isH5Path(location.pathname)
+    ? h5LoginPath(`${location.pathname}${location.search || ''}`)
+    : `/login?redirect=${encodeURIComponent(`${location.pathname}${location.search || ''}`)}`
 
   useEffect(() => {
     if (!token) {
@@ -42,7 +47,7 @@ export default function AuthGuard({ children }) {
       } catch {
         if (!cancelled) {
           dispatch(clearUser())
-          navigate(`/login?redirect=${encodeURIComponent(location.pathname)}`, { replace: true })
+          navigate(loginPath, { replace: true })
         }
       }
     })()
@@ -52,7 +57,7 @@ export default function AuthGuard({ children }) {
   }, [token])
 
   if (!token) {
-    return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname)}`} replace />
+    return <Navigate to={loginPath} replace />
   }
 
   if (!ready) {

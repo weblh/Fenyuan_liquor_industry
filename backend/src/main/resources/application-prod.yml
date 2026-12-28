@@ -1,8 +1,9 @@
 spring:
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/Fenyuan_liquor_industry?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
-    username: root
+    # 腾讯云宝塔：库/用户均为 fenyuan_liquor_industry（非 root）
+    url: jdbc:mysql://localhost:3306/fenyuan_liquor_industry?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: fenyuan_liquor_industry
     password: 123456
     hikari:
       pool-name: FenyuanLiquorHikariCP
@@ -18,9 +19,35 @@ mybatis-plus:
     log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
   db-type: mysql
 
+dingtalk:
+  corp-id: dinged14c00f0e0daff8f2c783f7214b6d69
+  client-id: dingpwylba1leuz2g9eh
+  client-secret: U6YDaV9Djpl0Lt1XkpCoRXhnoAlTGukDc7xW38BTNJVcDXKaWR_AoaArqsWlzVOU
+  stream:
+    enabled: true
+  login:
+    enabled: true
+    admin-names:
+      - 张丹枫
+    allowed-names:
+      - 张丹枫
+      - 宁卓雅
+      - 王浩翔
+      - 王品
+      - Michael WONG
+      - 黄家冲
+      - 马敦光
+      - 刘欢
+    allowed-user-ids: []
+
+
 cmcloud:
   sync-enabled: true
   base-info-path: D:/F/CMCloud/Data/BaseInfo
   api-base-url: http://127.0.0.1:45100
   api-mode: local
   bill-sync-days: 365
+  account-set-name: 广东汾源酒业有限公司
+  cloud-org-name: 临汾市航韵酒业有限公司
+  operator-code: "00002"
+  write-back-enabled: false

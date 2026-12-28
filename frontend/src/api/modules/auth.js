@@ -10,6 +10,16 @@ export function login(data) {
   return request.post('/auth/login', data)
 }
 
+/** 钉钉免登公开配置（corpId / clientId） */
+export function getDingtalkConfig() {
+  return request.get('/auth/dingtalk-config')
+}
+
+/** 钉钉免登换 JWT */
+export function dingtalkLogin(data) {
+  return request.post('/auth/dingtalk-login', data)
+}
+
 /** 退出 */
 export function logout() {
   return request.post('/auth/logout')

@@ -246,7 +246,13 @@ public class BankVoucherTypeInferService {
                         detail.getCounterpartyName());
                 String hint = "";
                 if (BankVoucherTypeClassifier.RECEIPT.equals(localType)) {
-                    hint = qr ? "（扫码收款）" : "（对公收款）";
+                    if (BankVoucherTypeClassifier.isMeituanQiandaibaoReceipt(
+                            detail.getCounterpartyName(),
+                            detail.getSummary(), detail.getRemark(), detail.getPurpose())) {
+                        hint = "（美团外卖回款/CUST1809）";
+                    } else {
+                        hint = qr ? "（扫码收款）" : "（对公收款）";
+                    }
                 }
                 applyInferredType(detail, item, result, localType, null, null, null, null, null, dryRun,
                         "金蝶未匹配，本地识别为 " + BankVoucherTypeClassifier.typeName(localType) + hint,

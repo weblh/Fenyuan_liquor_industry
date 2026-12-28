@@ -29,6 +29,12 @@ public class KingdeeBankVoucherProperties {
      * 扫码收款对方户名为空（或仅为银行清算户）时，用于匹配金蝶客户档案的默认客户名称。
      */
     private String qrCustomerName = "扫码收款";
+    /**
+     * 美团外卖（钱袋宝）回款：贷方客户编码固定为 CUST1809（即时零售），不按对方户名查档案。
+     */
+    private String meituanCustomerNumber = "CUST1809";
+    /** 美团外卖（钱袋宝）回款凭证摘要 */
+    private String meituanExplanation = "美团外卖回款";
     private String payableAccount = "2202.02";
     private String expenseAccount = "2241.03";
     private String loanAccount = "2203.02";

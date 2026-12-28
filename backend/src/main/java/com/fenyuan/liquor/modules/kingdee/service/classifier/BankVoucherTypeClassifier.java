@@ -167,6 +167,20 @@ public final class BankVoucherTypeClassifier {
         return isQrSettlementCounterparty(counterpartyName);
     }
 
+    /**
+     * 美团外卖（钱袋宝）回款：对方户名为北京钱袋宝，且用途/附言/摘要含「美团外卖」。
+     * 写入时走固定两行（借银行/贷应收 CUST1809），摘要「美团外卖回款」，不拆手续费、不影响其它扫码。
+     */
+    public static boolean isMeituanQiandaibaoReceipt(String counterpartyName,
+                                                     String summary, String remark, String purpose) {
+        String name = nullToEmpty(counterpartyName);
+        if (!name.contains("钱袋宝")) {
+            return false;
+        }
+        String text = nullToEmpty(summary) + " " + nullToEmpty(remark) + " " + nullToEmpty(purpose);
+        return text.contains("美团外卖");
+    }
+
     /** 扫码清算对手：中行银行卡部、银联、通联、微信/支付宝待结算户等，非客户对公户名 */
     public static boolean isQrSettlementCounterparty(String counterpartyName) {
         String name = nullToEmpty(counterpartyName);

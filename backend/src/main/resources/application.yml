@@ -4,6 +4,9 @@ server:
 spring:
   application:
     name: Fenyuan_liquor_industry
+  # 默认连本机 MySQL（application-prod.yml）；本地 H2 请加 --spring.profiles.active=dev
+  profiles:
+    active: prod
   mvc:
     pathmatch:
       matching-strategy: ant_path_matcher
@@ -15,7 +18,7 @@ spring:
   sql:
     init:
       mode: always
-      schema-locations: classpath:schema.sql
+      schema-locations: classpath:schema.sql,classpath:schema-erp.sql
       data-locations: classpath:data.sql
   h2:
     console:
@@ -50,6 +53,32 @@ hub:
     allowed-phones:
       - "19803477000"
 
+# 钉钉企业内部应用（华翔共成汾源酒业经营体FYL）Stream / 免登
+dingtalk:
+  corp-id: dinged14c00f0e0daff8f2c783f7214b6d69
+  client-id: dingpwylba1leuz2g9eh
+  client-secret: U6YDaV9Djpl0Lt1XkpCoRXhnoAlTGukDc7xW38BTNJVcDXKaWR_AoaArqsWlzVOU
+  stream:
+    enabled: true
+  login:
+    enabled: true
+    # 超管：张丹枫
+    admin-names:
+      - 张丹枫
+    # 可登录：通讯录圈定人员（公司根节点 + 共成汾源酒业经营体）
+    allowed-names:
+      - 张丹枫
+      - 宁卓雅
+      - 王浩翔
+      - 王品
+      - Michael WONG
+      - 黄家冲
+      - 马敦光
+      - 刘欢
+    # 可选：钉钉 userid 白名单（优先于姓名；上线后可从日志补齐）
+    allowed-user-ids: []
+
+
 # 管家婆云财贸本地客户端缓存（CMCloud/Data/BaseInfo）
 cmcloud:
   sync-enabled: true
@@ -57,6 +86,10 @@ cmcloud:
   api-base-url: http://127.0.0.1:45100
   api-mode: local
   bill-sync-days: 365
+  account-set-name: 广东汾源酒业有限公司
+  cloud-org-name: 临汾市航韵酒业有限公司
+  operator-code: "00002"
+  write-back-enabled: false
 
 knife4j:
   enable: true
@@ -79,3 +112,5 @@ kingdee:
       customer-dimension-key: FDETAILID__FFLEX6
       qr-fee-rate: "0.003"
       qr-customer-name: "扫码收款"
+      meituan-customer-number: CUST1809
+      meituan-explanation: 美团外卖回款

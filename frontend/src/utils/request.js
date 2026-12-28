@@ -3,7 +3,15 @@ import { message } from 'antd'
 import { getToken, removeToken } from './storage'
 
 const apiBase = `${import.meta.env.BASE_URL}api`
-const loginPath = `${import.meta.env.BASE_URL}login`
+
+function resolveLoginHref(redirectPath) {
+  const path = redirectPath || window.location.pathname
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+  const isH5 = /\/h5(\/|$)/.test(path)
+  const login = `${base}${isH5 ? '/h5/login' : '/login'}`
+  if (path.endsWith('/login')) return login
+  return `${login}?redirect=${encodeURIComponent(path)}`
+}
 
 const request = axios.create({
   baseURL: apiBase,
@@ -39,7 +47,7 @@ request.interceptors.response.use(
       removeToken()
       message.error(msg || msg2 || '登录已过期，请重新登录')
       if (!window.location.pathname.endsWith('/login')) {
-        window.location.href = `${loginPath}?redirect=${encodeURIComponent(window.location.pathname)}`
+        window.location.href = resolveLoginHref(window.location.pathname)
       }
       return Promise.reject(new Error(msg || '未授权'))
     }
@@ -50,7 +58,7 @@ request.interceptors.response.use(
     if (error.response?.status === 401) {
       removeToken()
       if (!window.location.pathname.endsWith('/login')) {
-        window.location.href = loginPath
+        window.location.href = resolveLoginHref(window.location.pathname)
       }
     }
     const msg = error.response?.data?.msg || error.response?.data?.message || error.message || '网络错误'

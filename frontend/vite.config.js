@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url'
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 export default defineConfig({
-  base: '/Fenyuan_liquor_industry/',
+  base: '/fyl/',
   plugins: [react()],
   resolve: {
     alias: {
@@ -14,12 +14,14 @@ export default defineConfig({
     },
   },
   server: {
+    host: true, // 允许局域网 IP 访问（如 192.168.x.x:5173）
     port: 5173,
     proxy: {
-      '/Fenyuan_liquor_industry/api': {
-        target: 'https://www.zszy.cc/Fenyuan_liquor_industry',
+      // 本地开发代理到本机后端（勿指向线上，线上 502 会导致验证码/登录失败）
+      '/fyl/api': {
+        target: 'http://localhost:6001',
         changeOrigin: true,
-        rewrite: (p) => p.replace(/^\/Fenyuan_liquor_industry\/api/, '/api'),
+        rewrite: (p) => p.replace(/^\/fyl\/api/i, '/api'),
       },
     },
   },

@@ -26,6 +26,14 @@ export const kingdeeVoucherApi = createCrudApi('/finance/kingdee-vouchers')
 export const cmcloudSyncApi = {
   syncMaster: () => request.post('/integration/cmcloud/sync-master'),
   syncBills: () => request.post('/integration/cmcloud/sync-bills', null, { timeout: 300000 }),
+  syncErpBills: () => request.post('/integration/cmcloud/sync-erp-bills', null, { timeout: 300000 }),
+  /** type: partner | product | warehouse | unit | remark | all */
+  syncErpMasters: (type = 'all') =>
+    request.post('/integration/cmcloud/sync-erp-masters', null, {
+      params: { type },
+      timeout: 300000,
+    }),
+
   importSalesExcel: (file) => {
     const form = new FormData()
     form.append('file', file)

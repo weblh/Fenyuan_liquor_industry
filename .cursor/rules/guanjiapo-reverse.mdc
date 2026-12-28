@@ -1,0 +1,27 @@
+---
+description: 管家婆→汾源业务逆向的硬性规则与门禁
+alwaysApply: true
+---
+
+# 管家婆逆向约束
+
+权威文档：`docs/guanjiapo-reverse-rules.md`、`docs/guanjiapo-reverse-conditions.md`。
+
+## 允许 / 禁止
+
+- 允许：授权界面/导出/API 的业务映射；扩展 `integration/cmcloud`；按汾源口径裁剪实现。
+- 禁止：反编译、破解许可、未授权连库或私有协议还原；仿冒管家婆商标与桌面皮肤；金蝶与管家婆通道混写。
+
+## 门禁
+
+- 确认纪要 `docs/guanjiapo/CONFIRMATION.md` 已签：全量分期、API 为主、禁止反写。
+- 账套上下文：云主体「临汾市航韵酒业有限公司」/ 账套「广东汾源酒业有限公司」/ 操作员 `00002`（口令不入库）。
+- 编码：先映射 `docs/guanjiapo/`，再 SQL → 后端 `modules/erp` → 前端 `pages/erp` → 菜单。
+
+## 实现约束
+
+- 技术栈：React+AntD+Vite（`/fyl`）、Java8+SpringBoot2.7；库名 `Fenyuan_liquor_industry`。
+- 统一单据：`erp_bill` + `bill_type`；往来：`erp_arap_bill`；主数据：partner/product/warehouse。
+- 业务口径单源：`BizErpRules`；同步溯源保留 `[GJP:` / `[GJP:BILL:`；`write-back-enabled=false`。
+- 全量分期见 `docs/guanjiapo/roadmap.md`；总账/出纳走金蝶，不重复造。
+- 小步提交：单次改动聚焦一个模块或一张核心单据。

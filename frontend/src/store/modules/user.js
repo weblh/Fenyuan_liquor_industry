@@ -1,8 +1,15 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit'
-import { getInfo, login as loginApi, logout as logoutApi, getCaptcha } from '@/api/modules/auth'
+import {
+  getInfo,
+  login as loginApi,
+  logout as logoutApi,
+  getCaptcha,
+  dingtalkLogin as dingtalkLoginApi,
+} from '@/api/modules/auth'
 import { getUserMenus } from '@/api/modules/menu'
 import { getToken, setToken, removeToken, clearAuth } from '@/utils/storage'
 import { listToTree, extractPermissions } from '@/utils/menu'
+import { ensureAndOrderErpMenus } from '@/config/erpMenus'
 
 export const fetchCaptcha = createAsyncThunk('user/fetchCaptcha', async () => {
   return await getCaptcha()
@@ -14,6 +21,15 @@ export const login = createAsyncThunk('user/login', async (payload) => {
     password: payload.password,
     captcha: payload.captcha,
     captchaKey: payload.captchaKey,
+  })
+  const token = data?.token || data?.accessToken
+  if (token) setToken(token)
+  return data
+})
+
+export const dingtalkLogin = createAsyncThunk('user/dingtalkLogin', async (payload) => {
+  const data = await dingtalkLoginApi({
+    authCode: payload.authCode,
   })
   const token = data?.token || data?.accessToken
   if (token) setToken(token)
@@ -34,6 +50,7 @@ export const fetchUserInfo = createAsyncThunk('user/fetchUserInfo', async () => 
     const hasParent = menus.some((m) => m.parentId != null)
     if (hasParent) menus = listToTree(menus)
   }
+  menus = ensureAndOrderErpMenus(menus || [])
   const permissions =
     info?.permissions ||
     info?.perms ||
@@ -45,7 +62,7 @@ export const fetchUserInfo = createAsyncThunk('user/fetchUserInfo', async () => 
       : []
   return {
     userInfo: info?.user || info?.userInfo || info,
-    menus: menus || [],
+    menus,
     permissions: permissionList,
     roles: info?.roles ? (Array.isArray(info.roles) ? info.roles : [...info.roles]) : [],
   }
@@ -93,6 +110,12 @@ const userSlice = createSlice({
         state.captcha = action.payload
       })
       .addCase(login.fulfilled, (state, action) => {
+        state.token = action.payload?.token || action.payload?.accessToken || state.token
+        if (action.payload?.userInfo) {
+          state.userInfo = action.payload.userInfo
+        }
+      })
+      .addCase(dingtalkLogin.fulfilled, (state, action) => {
         state.token = action.payload?.token || action.payload?.accessToken || state.token
         if (action.payload?.userInfo) {
           state.userInfo = action.payload.userInfo

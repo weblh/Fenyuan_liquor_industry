@@ -4,6 +4,8 @@ import com.fenyuan.liquor.common.annotation.Log;
 import com.fenyuan.liquor.common.result.Result;
 import com.fenyuan.liquor.modules.auth.dto.CaptchaResponse;
 import com.fenyuan.liquor.modules.auth.dto.DashboardExchangeRequest;
+import com.fenyuan.liquor.modules.auth.dto.DingTalkConfigVO;
+import com.fenyuan.liquor.modules.auth.dto.DingTalkLoginRequest;
 import com.fenyuan.liquor.modules.auth.dto.LoginRequest;
 import com.fenyuan.liquor.modules.auth.dto.LoginResponse;
 import com.fenyuan.liquor.modules.auth.dto.UserInfoVO;
@@ -42,6 +44,20 @@ public class AuthController {
             @Validated @RequestBody DashboardExchangeRequest request,
             HttpServletRequest httpRequest) {
         return Result.ok(authService.dashboardExchange(request, httpRequest));
+    }
+
+    @ApiOperation("钉钉免登配置（corpId/clientId，无密钥）")
+    @GetMapping("/dingtalk-config")
+    public Result<DingTalkConfigVO> dingtalkConfig() {
+        return Result.ok(authService.dingtalkConfig());
+    }
+
+    @ApiOperation("钉钉免登（通讯录白名单）")
+    @PostMapping("/dingtalk-login")
+    public Result<LoginResponse> dingtalkLogin(
+            @Validated @RequestBody DingTalkLoginRequest request,
+            HttpServletRequest httpRequest) {
+        return Result.ok(authService.dingtalkLogin(request, httpRequest));
     }
 
     @ApiOperation("退出登录")

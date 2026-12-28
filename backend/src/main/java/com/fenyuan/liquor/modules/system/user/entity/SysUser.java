@@ -22,6 +22,8 @@ public class SysUser {
     private Long deptId;
     private Integer status;
     private Integer isAdmin;
+    /** 钉钉 userid（免登绑定） */
+    private String dingUserId;
     private String loginIp;
     private LocalDateTime loginDate;
     @TableField(fill = FieldFill.INSERT)

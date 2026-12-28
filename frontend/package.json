@@ -2,7 +2,7 @@
   "name": "Fenyuan_liquor_industry",
   "private": true,
   "version": "1.0.0",
-  "description": "汾源酒业经营体管理端（Fenyuan_liquor_industry）",
+  "description": "华翔共成汾源酒业经营体FYL 管理端（Fenyuan_liquor_industry）",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,6 +14,7 @@
     "@reduxjs/toolkit": "^2.5.0",
     "antd": "^5.22.6",
     "axios": "^1.7.9",
+    "dingtalk-jsapi": "^3.2.9",
     "echarts": "^6.1.0",
     "echarts-for-react": "^3.0.6",
     "react": "^18.3.1",

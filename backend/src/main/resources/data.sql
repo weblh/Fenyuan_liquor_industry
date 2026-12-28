@@ -206,6 +206,14 @@ INSERT INTO sys_menu (id, parent_id, name, path, component, permission, type, ic
 INSERT INTO sys_menu (id, parent_id, name, path, component, permission, type, icon, sort, visible, status, del_flag) VALUES
 (79, 77, '写入金蝶', NULL, NULL, 'kingdee:bankVoucher:write', 2, NULL, 2, 1, 1, 0);
 
+-- 钉钉通讯录（勿用 id=46，已占用为 customerDev:add）
+INSERT INTO sys_menu (id, parent_id, name, path, component, permission, type, icon, sort, visible, status, del_flag) VALUES
+(81, 1, '钉钉通讯录', '/system/dingtalk', 'system/dingtalk/index', 'system:dingtalk:list', 1, 'CloudSyncOutlined', 6, 1, 1, 0);
+INSERT INTO sys_menu (id, parent_id, name, path, component, permission, type, icon, sort, visible, status, del_flag) VALUES
+(810, 81, '同步通讯录', NULL, NULL, 'system:dingtalk:sync', 2, NULL, 1, 1, 1, 0);
+INSERT INTO sys_menu (id, parent_id, name, path, component, permission, type, icon, sort, visible, status, del_flag) VALUES
+(811, 81, '登录授权', NULL, NULL, 'system:dingtalk:authorize', 2, NULL, 2, 1, 1, 0);
+
 -- admin -> ROLE_ADMIN
 INSERT INTO sys_user_role (user_id, role_id) VALUES (1, 1);
 
@@ -214,9 +222,9 @@ INSERT INTO sys_role_menu (role_id, menu_id) SELECT 1, id FROM sys_menu WHERE de
 
 -- 系统配置
 INSERT INTO sys_config (id, name, config_key, config_value, type, group_name, status, is_system, del_flag) VALUES
-(1, '系统名称', 'system.name', '汾源酒业经营体管理系统', 'string', 'system', 1, 1, 0);
+(1, '系统名称', 'system.name', '华翔共成汾源酒业经营体FYL', 'string', 'system', 1, 1, 0);
 INSERT INTO sys_config (id, name, config_key, config_value, type, group_name, status, is_system, del_flag) VALUES
-(2, '系统Logo', 'system.logo', '/logo.png', 'string', 'system', 1, 1, 0);
+(2, '系统Logo', 'system.logo', '/fyl/logo.png', 'string', 'system', 1, 1, 0);
 INSERT INTO sys_config (id, name, config_key, config_value, type, group_name, status, is_system, del_flag) VALUES
 (3, '系统版本', 'system.version', 'v1.0.0', 'string', 'system', 1, 1, 0);
 

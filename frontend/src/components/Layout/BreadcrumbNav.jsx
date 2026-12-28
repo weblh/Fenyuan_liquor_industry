@@ -2,6 +2,7 @@ import { Breadcrumb } from 'antd'
 import { useLocation, Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { findMenuPath, menuTitle } from '@/utils/menu'
+import { ERP_ROUTE_TITLES } from '@/config/erpMenus'
 import styles from './BreadcrumbNav.module.css'
 
 const TITLE_MAP = {
@@ -10,6 +11,8 @@ const TITLE_MAP = {
   '/system/role': '角色管理',
   '/system/menu': '菜单管理',
   '/system/dept': '部门管理',
+  '/system/dict': '字典管理',
+  '/system/dingtalk': '钉钉通讯录',
   '/system/config': '参数配置',
   '/settings/config': '参数配置',
   '/log/oper': '操作日志',
@@ -27,6 +30,7 @@ const TITLE_MAP = {
   '/kingdee/credential': '账号密码',
   '/kingdee/account-set': '账套',
   '/kingdee/bank-voucher': '银行流水凭证',
+  ...ERP_ROUTE_TITLES,
 }
 
 export default function BreadcrumbNav() {

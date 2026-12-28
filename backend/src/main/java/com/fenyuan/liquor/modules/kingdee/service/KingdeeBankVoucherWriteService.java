@@ -367,6 +367,13 @@ public class KingdeeBankVoucherWriteService {
                                KingdeeAccountContext account, String sessionId,
                                KingdeeBankChannel channel) {
         BigDecimal bankAmount = requireCredit(detail);
+        // 钱袋宝+美团外卖：固定摘要/客户/两行平账，不走扫码 FEE 拆分
+        if (BankVoucherTypeClassifier.isMeituanQiandaibaoReceipt(
+                detail.getCounterpartyName(),
+                detail.getSummary(), detail.getRemark(), detail.getPurpose())) {
+            appendMeituanQiandaibaoReceipt(entity, detail, bankAmount);
+            return;
+        }
         boolean qr = BankVoucherTypeClassifier.isQrReceiptSignal(
                 detail.getSummary(), detail.getRemark(), detail.getPurpose(),
                 detail.getCounterpartyName());
@@ -423,6 +430,22 @@ public class KingdeeBankVoucherWriteService {
         }
 
         // 微信/扫码（含农商行免手续费）：借银行存款，贷扫码收款（应收账款-扫码客户）
+        entity.add(buildDebitEntry(explanation, bankAccountOf(detail), bankAmount,
+                properties.getBankDimensionKey(), bankDimensionOf(detail)));
+        entity.add(buildCreditEntry(explanation, properties.getReceivableAccount(), bankAmount,
+                properties.getCustomerDimensionKey(), customerNo));
+    }
+
+    /**
+     * 美团外卖（钱袋宝）回款：借 1002.15/007，贷 1122.01/CUST1809，摘要固定「美团外卖回款」，到账净额两行平。
+     */
+    private void appendMeituanQiandaibaoReceipt(JSONArray entity, KingdeeBankVoucherDetail detail,
+                                                BigDecimal bankAmount) {
+        String explanation = defaultText(properties.getMeituanExplanation(), "美团外卖回款");
+        String customerNo = defaultText(properties.getMeituanCustomerNumber(), "CUST1809");
+        log.info("美团外卖回款（钱袋宝） serial={} amount={} customer={}",
+                defaultText(detail.getTradeSerialNo(), String.valueOf(detail.getId())),
+                bankAmount.toPlainString(), customerNo);
         entity.add(buildDebitEntry(explanation, bankAccountOf(detail), bankAmount,
                 properties.getBankDimensionKey(), bankDimensionOf(detail)));
         entity.add(buildCreditEntry(explanation, properties.getReceivableAccount(), bankAmount,

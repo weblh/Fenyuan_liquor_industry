@@ -1,0 +1,295 @@
+.page {
+  --bill-bg: #13233c;
+  --bill-bg-2: #162849;
+  --bill-line: rgba(90, 165, 255, 0.16);
+  --bill-head: #1a3258;
+  --bill-head-text: #c9d8ee;
+  --bill-zebra: rgba(20, 37, 66, 0.55);
+  --bill-row: rgba(11, 23, 41, 0.35);
+  --bill-focus: rgba(47, 128, 237, 0.28);
+  --bill-total: rgba(47, 128, 237, 0.18);
+  --bill-text: #e8f0fc;
+  --bill-muted: #9db2d0;
+  --bill-input: rgba(7, 14, 26, 0.55);
+  background: linear-gradient(180deg, rgba(20, 37, 66, 0.98), rgba(13, 26, 48, 0.98));
+  border: 1px solid var(--bill-line);
+  border-radius: 8px;
+  padding: 0;
+  min-height: calc(100vh - 120px);
+  display: flex;
+  flex-direction: column;
+  color: var(--bill-text);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, rgba(26, 50, 88, 0.9) 0%, rgba(19, 35, 60, 0.95) 100%);
+  border-bottom: 1px solid var(--bill-line);
+  border-radius: 8px 8px 0 0;
+}
+
+.toolbar :global(.ant-btn) {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--bill-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.meta strong {
+  font-weight: 600;
+  color: var(--bill-text);
+}
+
+.titleBar {
+  font-size: 18px;
+  font-weight: 700;
+  color: #7cb8ff;
+  padding: 10px 14px 4px;
+  letter-spacing: 0.12em;
+}
+
+.headerPanel {
+  margin: 0 12px 10px;
+  padding: 10px 12px 4px;
+  border: 1px solid var(--bill-line);
+  border-radius: 6px;
+  background: rgba(11, 23, 41, 0.45);
+}
+
+.headerForm {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  column-gap: 16px;
+  row-gap: 2px;
+}
+
+.headerForm :global(.ant-form-item) {
+  margin-bottom: 8px;
+}
+
+.headerForm :global(.ant-form-item-label > label) {
+  color: var(--bill-muted) !important;
+  font-size: 13px;
+}
+
+.headerForm :global(.ant-select-selector),
+.headerForm :global(.ant-picker),
+.headerForm :global(.ant-input),
+.headerForm :global(.ant-input-number),
+.headerForm :global(.ant-input-number-input) {
+  border-radius: 4px !important;
+  background: var(--bill-input) !important;
+  border-color: rgba(90, 165, 255, 0.22) !important;
+  color: var(--bill-text) !important;
+}
+
+.headerForm :global(.ant-input-number-disabled),
+.headerForm :global(.ant-input-number-disabled .ant-input-number-input) {
+  color: var(--bill-muted) !important;
+}
+
+.gridWrap {
+  flex: 1;
+  margin: 0 12px;
+  border: 1px solid var(--bill-line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: rgba(11, 23, 41, 0.35);
+}
+
+.grid {
+  margin: 0;
+}
+
+.grid :global(.ant-table) {
+  font-size: 13px;
+  background: transparent !important;
+  color: var(--bill-text);
+}
+
+.grid :global(.ant-table-container) {
+  border-inline-start: none !important;
+  border-top: none !important;
+}
+
+.grid :global(.ant-table-thead > tr > th) {
+  background: var(--bill-head) !important;
+  color: var(--bill-head-text) !important;
+  font-weight: 600;
+  text-align: center;
+  border-color: var(--bill-line) !important;
+  padding: 6px 4px !important;
+  white-space: nowrap;
+}
+
+.grid :global(.ant-table-tbody > tr > td) {
+  padding: 0 !important;
+  border-color: var(--bill-line) !important;
+  vertical-align: middle;
+  height: 32px;
+  background: var(--bill-row) !important;
+  color: var(--bill-text) !important;
+}
+
+.grid :global(.ant-table-tbody > tr:nth-child(even) > td) {
+  background: var(--bill-zebra) !important;
+}
+
+.grid :global(.ant-table-tbody > tr:hover > td) {
+  background: rgba(47, 128, 237, 0.12) !important;
+}
+
+.grid :global(.ant-table-cell-fix) {
+  background: var(--bill-head) !important;
+}
+
+.grid :global(.ant-table-tbody > tr > td.ant-table-cell-fix) {
+  background: var(--bill-row) !important;
+}
+
+.grid :global(.ant-table-tbody > tr:nth-child(even) > td.ant-table-cell-fix) {
+  background: var(--bill-zebra) !important;
+}
+
+.grid :global(.ant-table-tbody > tr:hover > td.ant-table-cell-fix) {
+  background: rgba(47, 128, 237, 0.12) !important;
+}
+
+.cell {
+  width: 100%;
+}
+
+.cell :global(.ant-input),
+.cell :global(.ant-input-number),
+.cell :global(.ant-input-number-input),
+.cell :global(.ant-select-selector) {
+  width: 100% !important;
+  height: 30px !important;
+  min-height: 30px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding-inline: 6px !important;
+  color: var(--bill-text) !important;
+}
+
+.cell :global(.ant-input::placeholder),
+.cell :global(.ant-select-selection-placeholder) {
+  color: rgba(125, 146, 181, 0.65) !important;
+}
+
+.cell :global(.ant-input-number) {
+  display: block;
+}
+
+.cell :global(.ant-input-number-handler-wrap) {
+  display: none;
+}
+
+.cell :global(.ant-select-selection-search-input),
+.cell :global(.ant-select-selection-item),
+.cell :global(.ant-select-selection-placeholder) {
+  line-height: 28px !important;
+  color: var(--bill-text) !important;
+}
+
+.cell :global(.ant-input:focus),
+.cell :global(.ant-input-focused),
+.cell :global(.ant-input-number-focused),
+.cell :global(.ant-select-focused .ant-select-selector) {
+  background: var(--bill-focus) !important;
+  box-shadow: inset 0 0 0 1px #2f80ed !important;
+  color: #fff !important;
+}
+
+.rowNo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  color: var(--bill-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.rowOps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  gap: 2px;
+}
+
+.rowOps :global(.ant-btn) {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+}
+
+.readonlyCell {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 6px;
+  color: var(--bill-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.totalRow :global(td) {
+  background: var(--bill-total) !important;
+  font-weight: 600;
+  color: #b8d6ff !important;
+  padding: 6px 8px !important;
+  border-color: var(--bill-line) !important;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 10px 12px 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--bill-line);
+  border-radius: 6px;
+  background: rgba(11, 23, 41, 0.45);
+  font-size: 13px;
+  color: var(--bill-muted);
+}
+
+.footer strong {
+  color: var(--bill-text);
+}
+
+.footerRight {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+@media (max-width: 1100px) {
+  .headerForm {
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .headerForm {
+    grid-template-columns: 1fr;
+  }
+}

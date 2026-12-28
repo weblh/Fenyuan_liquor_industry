@@ -1,0 +1,218 @@
+{
+  "account_set": "广东汾源酒业有限公司",
+  "source_mark": "[GJP:FYL-OLD]",
+  "csv_dir": "docs/guanjiapo/fyl-old-export",
+  "seed_sql": "backend/sql/seed_erp_fyl_dict_20261215.sql",
+  "ddl_sql": "backend/sql/add_erp_dict_master_20261215.sql",
+  "tables": {
+    "erp_settle_method": {
+      "zh": "结算方式",
+      "count": 4,
+      "sample": [
+        {
+          "code": "01",
+          "name": "汇兑",
+          "mnemonic": "hd",
+          "remark": ""
+        },
+        {
+          "code": "02",
+          "name": "汇票",
+          "mnemonic": "hp",
+          "remark": ""
+        },
+        {
+          "code": "03",
+          "name": "支票",
+          "mnemonic": "zp",
+          "remark": ""
+        },
+        {
+          "code": "09",
+          "name": "其它",
+          "mnemonic": "qt",
+          "remark": ""
+        }
+      ]
+    },
+    "erp_warehouse": {
+      "zh": "仓库",
+      "count": 11,
+      "codes": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11"
+      ]
+    },
+    "erp_partner_supplier": {
+      "zh": "供应商",
+      "count": 32
+    },
+    "erp_partner_customer": {
+      "zh": "客户",
+      "count": 292
+    },
+    "erp_product": {
+      "zh": "存货档案",
+      "count": 86,
+      "aux_unit_note": "aux_unit1/unit_rate1：1辅助单位=unit_rate1基本单位",
+      "with_aux_unit1": 86
+    },
+    "erp_product_price": {
+      "zh": "存货售价",
+      "count": 172,
+      "unique_product_codes": 86,
+      "note": "同一存货常有基本单位+件两行，种子按 (product_code, unit) 幂等"
+    },
+    "erp_employee": {
+      "zh": "职员",
+      "count": 10,
+      "sample": [
+        {
+          "code": "00001",
+          "name": "会计主管",
+          "title": "",
+          "dept": "",
+          "phone": "",
+          "hire": "2026-06-28",
+          "status": "ACTIVE",
+          "remark": ""
+        },
+        {
+          "code": "00002",
+          "name": "广东汾源酒业",
+          "title": "",
+          "dept": "",
+          "phone": "",
+          "hire": "2024-06-27",
+          "status": "ACTIVE",
+          "remark": ""
+        },
+        {
+          "code": "00003",
+          "name": "张丹枫",
+          "title": "",
+          "dept": "",
+          "phone": "",
+          "hire": "2024-10-08",
+          "status": "ACTIVE",
+          "remark": ""
+        },
+        {
+          "code": "00004",
+          "name": "杜宁宁",
+          "title": "",
+          "dept": "",
+          "phone": "",
+          "hire": "2024-10-11",
+          "status": "ACTIVE",
+          "remark": ""
+        },
+        {
+          "code": "00005",
+          "name": "乔勇军",
+          "title": "",
+          "dept": "",
+          "phone": "",
+          "hire": "2024-11-02",
+          "status": "ACTIVE",
+          "remark": ""
+        },
+        {
+          "code": "00006",
+          "name": "贺腾",
+          "title": "",
+          "dept": "",
+          "phone": "",
+          "hire": "2024-11-11",
+          "status": "ACTIVE",
+          "remark": ""
+        },
+        {
+          "code": "00010",
+          "name": "黄增峰",
+          "title": "",
+          "dept": "",
+          "phone": "",
+          "hire": "2024-11-18",
+          "status": "ACTIVE",
+          "remark": ""
+        },
+        {
+          "code": "00011",
+          "name": "李卓雅",
+          "title": "",
+          "dept": "",
+          "phone": "",
+          "hire": "2025-02-24",
+          "status": "ACTIVE",
+          "remark": ""
+        },
+        {
+          "code": "00015",
+          "name": "杨悦",
+          "title": "",
+          "dept": "",
+          "phone": "18898459588",
+          "hire": "2025-09-16",
+          "status": "ACTIVE",
+          "remark": ""
+        },
+        {
+          "code": "00016",
+          "name": "刘子琴",
+          "title": "",
+          "dept": "",
+          "phone": "18927528994",
+          "hire": "2025-07-03",
+          "status": "ACTIVE",
+          "remark": ""
+        }
+      ]
+    },
+    "erp_unit": {
+      "zh": "计量单位",
+      "values": [
+        "坛",
+        "瓶",
+        "盒"
+      ],
+      "seed_sql": "backend/sql/add_erp_dict_remark_20261205.sql",
+      "fix_sql": "backend/sql/fix_erp_fyl_dict_20261228.sql"
+    }
+  },
+  "fix_sql": "backend/sql/fix_erp_fyl_dict_20261228.sql",
+  "purchase_bill_required_dicts": [
+    "erp_partner(SUPPLIER)",
+    "erp_warehouse",
+    "erp_product",
+    "erp_employee",
+    "erp_settle_method",
+    "erp_common_remark",
+    "sys_dict_data(erp_unit)"
+  ],
+  "crud_apis": {
+    "erp_partner": "/api/erp/partners",
+    "erp_product": "/api/erp/products",
+    "erp_warehouse": "/api/erp/warehouses",
+    "erp_employee": "/api/erp/employees",
+    "erp_settle_method": "/api/erp/settle-methods",
+    "erp_product_price": "/api/erp/product-prices"
+  },
+  "frontend_pages": {
+    "erp_partner": "/base/partner",
+    "erp_product": "/base/product",
+    "erp_warehouse": "/base/warehouse",
+    "erp_employee": "/hr/list",
+    "erp_settle_method": "/base/settle-method",
+    "erp_product_price": "/base/product-price"
+  }
+}
